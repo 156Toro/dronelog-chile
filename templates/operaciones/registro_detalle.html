@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% block ayuda_tema %}#tema-registros{% endblock %}
 {% block contenido %}
 <a href="{% url 'registros' %}" class="small">&larr; Registros DJI</a>
 <h1 class="h3 my-3">{{ object.nombre_original }}</h1>

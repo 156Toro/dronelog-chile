@@ -5,6 +5,7 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView, ListView, TemplateView, UpdateView
 from rest_framework.authtoken.models import Token
 
+from operaciones.consultas import resumen_empresa
 from operaciones.models import Operacion, RegistroVuelo
 
 from .forms import EmpresaConAdminForm, IngresoForm, UsuarioForm
@@ -33,6 +34,7 @@ class Inicio(RolRequeridoMixin, TemplateView):
             ctx["registros"] = RegistroVuelo.objects.filter(empresa=u.empresa)
             ctx["operaciones"] = Operacion.objects.filter(empresa=u.empresa).count()
             ctx["ultimos"] = ctx["registros"].select_related("operacion")[:5]
+            ctx["resumen"] = resumen_empresa(u.empresa)
         return ctx
 
 

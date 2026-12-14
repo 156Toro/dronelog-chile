@@ -1,4 +1,5 @@
-{% extends "base.html" %}{% load dronelog %}
+{% extends "base.html" %}
+{% block ayuda_tema %}#tema-flota{% endblock %}{% load dronelog %}
 {% block contenido %}
 <div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3">{{ titulo_lista }}</h1>
 <a class="btn btn-dl" href="{% url url_base|add:'_crear' %}"><i class="bi bi-plus"></i> Registrar {{ nombre|lower }}</a></div>

@@ -4,7 +4,7 @@ Plataforma web multiempresa que registra automáticamente las operaciones con dr
 registros de vuelo (FlightRecord) que genera la app DJI Fly. Prototipo académico del Proyecto de Título de
 Ingeniería en Computación e Informática, Universidad Andrés Bello. Autor: Jorge Toro Villagra.
 
-**Versión actual:** v0.5.0 · Incremento 2 (Sprint 1, HU-01 a HU-11). Ver [notas de la versión](docs/RELEASE_NOTES.md).
+**Versión actual:** v0.5.1 · Incremento 2 (Sprint 1, HU-01 a HU-11) con ayuda integrada. Ver [notas de la versión](docs/RELEASE_NOTES.md).
 
 ## Cómo funciona
 
@@ -27,7 +27,9 @@ DJI Fly (control) ──► cliente_sync ──HTTPS──► API REST (Django R
 | `operaciones/` | API de recepción, lector DJI, ingesta y pantalla de registros (HU-08 a HU-11) |
 | `herramientas/dji-parser/` | Lector de registros DJI en Rust, basado en la biblioteca abierta `dji-log-parser` |
 | `cliente_sync/` | Cliente de sincronización que envía los registros desde la carpeta de DJI Fly |
-| `pruebas/` | Pruebas unitarias y de integración |
+| `ayuda/` | Manual de usuario integrado en la aplicación, según el rol, con recorrido en video |
+| `pruebas/` | Pruebas unitarias, de integración y de carga (`pruebas/carga/`) |
+| `docs/` | Instalación, procedimientos operativos, monitorización, plan de pruebas y trazabilidad |
 | `dronelog/settings/` | Configuración por ambiente: `desarrollo`, `pruebas`, `produccion` |
 
 ## Documentación
@@ -42,7 +44,7 @@ DJI Fly (control) ──► cliente_sync ──HTTPS──► API REST (Django R
 python -m venv .venv && source .venv/bin/activate   # en Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 python manage.py migrate
-python manage.py cargar_demo        # empresa Vigilance SpA con usuarios, flota y un vuelo real
+python manage.py cargar_demo --simulados 12   # Vigilance SpA: usuarios, flota, 2 vuelos reales y 12 simulados con GPS
 python manage.py runserver
 ```
 

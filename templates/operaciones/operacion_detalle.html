@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% load static %}
+{% block ayuda_tema %}#tema-operaciones{% endblock %}
+{% block contenido %}
+<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">
+<a href="{% url 'operaciones' %}" class="small">&larr; Operaciones</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 my-3">
+  <h1 class="h3 mb-0">Vuelo del {{ op.inicio|date:"d-m-Y" }} a las {{ op.inicio|date:"H:i" }}</h1>
+  {% if puede_editar %}<a class="btn btn-sm btn-dl" href="{% url 'operacion_datos' op.pk %}"><i class="bi bi-pencil"></i> Misión y observaciones</a>{% endif %}
+</div>
+<div class="row g-3">
+<div class="col-lg-5">
+  <div class="card mb-3"><div class="card-body">
+    <h2 class="h6 text-muted">Datos del vuelo <span class="badge text-bg-light border" title="Obtenidos del registro DJI; no se pueden modificar">desde el registro DJI</span></h2>
+    <dl class="row small mb-0">
+      <dt class="col-5">Horario</dt><dd class="col-7">{{ op.inicio|date:"H:i:s" }} – {{ op.fin|date:"H:i:s" }}</dd>
+      <dt class="col-5">Duración</dt><dd class="col-7">{{ op.duracion_texto }}</dd>
+      <dt class="col-5">Piloto</dt><dd class="col-7">{{ op.piloto|default:"—" }}</dd>
+      <dt class="col-5">Aeronave</dt><dd class="col-7">{% if op.aeronave %}{{ op.aeronave.nombre }}{% else %}No registrada{% endif %} · {{ op.modelo_aeronave }}<br><code class="small">{{ op.serie_aeronave }}</code></dd>
+      <dt class="col-5">Batería</dt><dd class="col-7"><code class="small">{{ op.bateria|default:op.serie_bateria|default:"—" }}</code> · {{ op.bateria_inicio_pct|default:"—" }} % → {{ op.bateria_fin_pct|default:"—" }} %</dd>
+      <dt class="col-5">Altura máxima</dt><dd class="col-7">{{ op.altura_max_m|floatformat:1 }} m</dd>
+      <dt class="col-5">Velocidad máxima</dt><dd class="col-7">{{ op.velocidad_max_ms|floatformat:1 }} m/s</dd>
+      <dt class="col-5">Distancia</dt><dd class="col-7">{{ op.distancia_m|floatformat:0 }} m</dd>
+      <dt class="col-5">Punto de despegue</dt><dd class="col-7">{% if op.latitud_inicio %}{{ op.latitud_inicio|floatformat:5 }}, {{ op.longitud_inicio|floatformat:5 }}{% else %}—{% endif %}</dd>
+      <dt class="col-5">Registro DJI</dt><dd class="col-7 small">{% if user.rol.codigo != "visualizador" %}<a href="{% url 'registro_detalle' op.registro_id %}">{{ op.registro.nombre_original }}</a>{% else %}{{ op.registro.nombre_original }}{% endif %}</dd>
+    </dl>
+  </div></div>
+  <div class="card mb-3"><div class="card-body">
+    <h2 class="h6 text-muted">Datos de la operación <span class="badge text-bg-light border">ingresados por la empresa</span></h2>
+    <dl class="row small mb-0">
+      <dt class="col-5">Misión</dt><dd class="col-7">{{ op.mision|default:"—" }}</dd>
+      <dt class="col-5">Lugar</dt><dd class="col-7">{{ op.lugar|default:"—" }}</dd>
+      <dt class="col-5">Observaciones</dt><dd class="col-7">{{ op.observaciones|default:"—"|linebreaksbr }}</dd>
+    </dl>
+    {% if cambios %}<details class="mt-2 small"><summary class="text-muted">Historial de cambios ({{ cambios|length }})</summary>
+      <ul class="mb-0">{% for c in cambios %}<li>{{ c.cambiado_en|date:"d-m-Y H:i" }} · {{ c.campo }}: «{{ c.valor_anterior|default:"vacío"|truncatechars:30 }}» → «{{ c.valor_nuevo|truncatechars:30 }}»</li>{% endfor %}</ul></details>{% endif %}
+  </div></div>
+  <div class="card"><div class="card-body">
+    <h2 class="h6 text-muted">Avisos del vuelo ({{ eventos|length }})</h2>
+    {% if eventos %}<ul class="small mb-0 list-unstyled" style="max-height:220px;overflow:auto">
+    {% for e in eventos %}<li class="mb-1"><span class="badge {% if e.tipo == 'advertencia' %}text-bg-warning{% else %}text-bg-light border{% endif %}">{{ e.segundo|floatformat:0 }} s</span> {{ e.mensaje }}</li>{% endfor %}</ul>
+    {% else %}<p class="small text-muted mb-0">El registro no contiene avisos.</p>{% endif %}
+  </div></div>
+</div>
+<div class="col-lg-7">
+  <div class="card mb-3"><div class="card-body">
+    <h2 class="h6 text-muted">Recorrido del vuelo <span class="small fw-normal">({{ n_puntos }} puntos de trayectoria)</span></h2>
+    <div id="mapa" style="height:380px;border-radius:.4rem;background:#e9ecef"></div>
+    <p class="small text-muted mt-2 mb-0"><span style="color:#198754">●</span> despegue &nbsp; <span style="color:#921D2E">●</span> aterrizaje. Mapa base © colaboradores de OpenStreetMap.</p>
+  </div></div>
+  <div class="card"><div class="card-body">
+    <h2 class="h6 text-muted">Altura y batería durante el vuelo</h2>
+    <svg id="perfil" viewBox="0 0 640 180" class="w-100" role="img" aria-label="Perfil de altura y batería"></svg>
+  </div></div>
+</div>
+</div>
+{{ trayectoria|json_script:"trayectoria" }}{{ perfil|json_script:"perfil-datos" }}
+<script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+<script src="{% static 'operaciones/detalle.js' %}"></script>
+{% endblock %}

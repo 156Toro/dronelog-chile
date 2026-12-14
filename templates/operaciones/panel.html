@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block ayuda_tema %}#tema-panel-consolidado{% endblock %}
+{% block contenido %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h3 mb-0">Panel de operaciones</h1>
+  {% if puede_exportar %}<div class="btn-group">
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'operaciones_excel' %}?{{ consulta }}"><i class="bi bi-file-earmark-excel"></i> Excel</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'bitacora_pdf' %}?{{ consulta }}"><i class="bi bi-file-earmark-pdf"></i> Bitácora PDF</a>
+  </div>{% endif %}
+</div>
+<div class="card mb-3"><div class="card-body pb-1">{% include "operaciones/_filtro.html" %}</div></div>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="kpi">{{ total.vuelos }}</div>vuelos</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="kpi">{{ total.tiempo_texto }}</div>de vuelo</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="kpi">{{ total.distancia_texto }}</div>recorridos</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="kpi">{{ total.altura_max|floatformat:0 }} m</div>altura máxima alcanzada</div></div></div>
+</div>
+<div class="row g-3">
+<div class="col-lg-4">{% include "operaciones/_barras.html" with titulo="Por período (mes)" filas=por_mes %}</div>
+<div class="col-lg-4">{% include "operaciones/_barras.html" with titulo="Por piloto" filas=por_piloto %}</div>
+<div class="col-lg-4">{% include "operaciones/_barras.html" with titulo="Por aeronave" filas=por_aeronave %}</div>
+</div>
+<p class="small text-muted mt-3 mb-0">Las barras comparan el tiempo de vuelo. <a href="{% url 'operaciones' %}?{{ consulta }}">Ver estas operaciones en el listado</a>.</p>
+{% endblock %}

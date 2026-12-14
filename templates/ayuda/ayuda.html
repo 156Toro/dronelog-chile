@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Ayuda · DroneLog Chile{% endblock %}
+{% block contenido %}
+<h1 class="h3 mb-1"><i class="bi bi-question-circle"></i> Ayuda</h1>
+<p class="text-muted mb-4">Manual de uso para su rol: <strong>{{ user.rol }}</strong>.</p>
+<div class="row g-4">
+  <div class="col-lg-3">
+    <div class="card sticky-top" style="top:1rem"><div class="card-body">
+      <h2 class="h6 text-uppercase text-muted">Temas</h2>
+      <nav class="nav flex-column small">
+        {% if video %}<a class="nav-link px-0" href="#video">Recorrido en video</a>{% endif %}
+        {% for t in temas %}<a class="nav-link px-0" href="#tema-{{ t.id }}">{{ t.titulo }}</a>{% endfor %}
+        <a class="nav-link px-0" href="#preguntas">Preguntas frecuentes</a>
+      </nav>
+    </div></div>
+  </div>
+  <div class="col-lg-9">
+    {% if video %}
+    <section id="video" class="card mb-3"><div class="card-body">
+      <h2 class="h5">Recorrido en video</h2>
+      <video class="w-100 rounded border" controls preload="metadata" poster="{% static "ayuda/recorrido.jpg" %}" src="{% static video %}"></video>
+    </div></section>
+    {% endif %}
+    {% for t in temas %}
+    <section id="tema-{{ t.id }}" class="card mb-3"><div class="card-body">
+      <h2 class="h5">{{ forloop.counter }}. {{ t.titulo }}</h2>
+      <p class="text-muted">{{ t.resumen }}</p>
+      <ol class="mb-0">{% for p in t.pasos %}<li>{{ p }}</li>{% endfor %}</ol>
+    </div></section>
+    {% endfor %}
+    <section id="preguntas" class="card"><div class="card-body">
+      <h2 class="h5">Preguntas frecuentes</h2>
+      <div class="accordion accordion-flush" id="faq">
+        {% for pregunta, respuesta in preguntas %}
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq{{ forloop.counter }}">{{ pregunta }}</button></h3>
+          <div id="faq{{ forloop.counter }}" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body">{{ respuesta }}</div></div>
+        </div>
+        {% endfor %}
+      </div>
+    </div></section>
+  </div>
+</div>
+{% endblock %}
