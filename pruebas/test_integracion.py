@@ -304,4 +304,11 @@ class LectorRealTest(TestCase):
 
 class SaludTest(TestCase):
     def test_salud(self):
-        self.assertEqual(self.client.get(reverse("salud")).json()["estado"], "ok")
+        datos = self.client.get(reverse("salud")).json()
+        self.assertEqual((datos["estado"], datos["base_datos"]), ("ok", "ok"))
+
+    def test_salud_sin_base_de_datos(self):
+        from django.db import DatabaseError
+        with mock.patch("dronelog.urls.connection.ensure_connection", side_effect=DatabaseError):
+            r = self.client.get(reverse("salud"))
+        self.assertEqual((r.status_code, r.json()["estado"]), (503, "degradado"))

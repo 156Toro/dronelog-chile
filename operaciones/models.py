@@ -106,3 +106,26 @@ class EventoVuelo(models.Model):
     class Meta:
         ordering = ["operacion", "segundo"]
         verbose_name = "evento de vuelo"
+
+
+class AuditoriaOperacion(models.Model):
+    """Bitácora de cambios a los datos editables de una operación.
+
+    La escribe el disparador `trg_proteger_operacion` dentro de PostgreSQL, de modo que
+    queda registro aunque el cambio no pase por la aplicación (consola, otro cliente SQL).
+    """
+
+    operacion = models.ForeignKey(Operacion, on_delete=models.CASCADE, related_name="auditoria")
+    campo = models.CharField(max_length=30)
+    valor_anterior = models.TextField(blank=True)
+    valor_nuevo = models.TextField(blank=True)
+    usuario_bd = models.CharField("usuario de base de datos", max_length=63, blank=True)
+    cambiado_en = models.DateTimeField()
+
+    class Meta:
+        ordering = ["-cambiado_en"]
+        verbose_name = "auditoría de operación"
+        verbose_name_plural = "auditoría de operaciones"
+
+    def __str__(self):
+        return f"{self.operacion_id} · {self.campo} · {self.cambiado_en:%d-%m-%Y %H:%M}"

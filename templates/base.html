@@ -11,6 +11,7 @@
     .navbar { background:var(--dl-navy); }
     .btn-dl { background:var(--dl-rojo); color:#fff; } .btn-dl:hover { background:#6E1222; color:#fff; }
     .card { border:0; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+    .navbar .nav-link { white-space:nowrap; }
     .kpi { font-size:2rem; font-weight:700; color:var(--dl-navy); }
   </style>
 </head>
@@ -38,7 +39,8 @@
           <li class="nav-item"><a class="nav-link" href="{% url 'token' %}">Sincronización</a></li>
         {% endif %}
       </ul>
-      <span class="navbar-text text-white-50 me-3 small">{{ user }} · {{ user.rol }}{% if user.empresa %} · {{ user.empresa }}{% endif %}</span>
+      <a class="nav-link text-white text-nowrap me-3" href="{% url 'ayuda' %}{% block ayuda_tema %}{% endblock %}" title="Ayuda"><i class="bi bi-question-circle"></i> Ayuda</a>
+      <span class="navbar-text text-white-50 me-3 small text-nowrap" title="{{ user.email }} · {{ user.rol }}{% if user.empresa %} · {{ user.empresa }}{% endif %}"><i class="bi bi-person-circle"></i> {{ user.first_name|default:user.email }}</span>
       <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-light">Salir</button></form>
     </div>
   </div>

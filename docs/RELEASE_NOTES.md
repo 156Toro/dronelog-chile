@@ -1,5 +1,18 @@
 # Notas de la versión · DroneLog Chile
 
+## v0.5.1 · Ayuda integrada y operaciones en la base de datos
+
+**Fecha:** 14-12-2026 · **Rama:** `claude/project-thread-usqzob` → `main` · **Etiqueta:** `v0.5.1`
+
+- **Ayuda integrada** (`/ayuda/`): manual de usuario según el rol, enlace contextual desde cada pantalla,
+  preguntas frecuentes y un recorrido en video de 40 s.
+- **Operaciones en PostgreSQL** (migración `operaciones.0002`): vista `vw_resumen_operaciones`, función
+  `fn_resumen_empresa` (alimenta el panel de inicio) y disparador `trg_proteger_operacion`, que impide alterar
+  los datos que vienen del registro DJI y audita los cambios a misión, observaciones y lugar en `AuditoriaOperacion`.
+- **Monitorización:** `/salud/` verifica la conexión a la base y responde 503 si falla.
+- **Documentación:** `PROCEDIMIENTOS.md`, `MONITORIZACION.md`, `PLAN_PRUEBAS.md` y prueba de carga con Locust.
+- **Calidad:** 66 pruebas aprobadas en PostgreSQL 16, cobertura 96 %; carga de 50 usuarios con p95 de 22 ms.
+
 ## v0.5.0 · Incremento 2 (Sprint 1) · Hito H3, Entrega 2
 
 **Fecha:** 23-11-2026 · **Rama:** `main` · **Etiqueta:** `v0.5.0`
