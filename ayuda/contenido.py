@@ -75,6 +75,43 @@ REGISTROS = {
     ],
 }
 
+OPERACIONES = {
+    "id": "operaciones",
+    "titulo": "Consultar operaciones y ver el recorrido",
+    "resumen": "Cada vuelo recibido se convierte en una operación con sus datos, su recorrido y sus avisos.",
+    "pasos": [
+        "Entre a «Operaciones»: verá los vuelos de su empresa del más reciente al más antiguo (el piloto ve solo los suyos).",
+        "Use los filtros de fecha, piloto y aeronave y presione «Filtrar»; la «X» quita los filtros.",
+        "Presione «Ver» para abrir el detalle: horario, duración, altura, velocidad, batería, avisos y el recorrido en el mapa.",
+        "El punto verde es el despegue y el rojo el aterrizaje. Bajo el mapa está el perfil de altura y batería.",
+        "Los datos del vuelo vienen del registro DJI y no se pueden modificar.",
+    ],
+}
+
+DATOS_OPERACION = {
+    "id": "datos-operacion",
+    "titulo": "Agregar misión, lugar y observaciones",
+    "resumen": "Son los únicos datos que el archivo DJI no trae; los completa el administrador de empresa.",
+    "pasos": [
+        "En el detalle de la operación, presione «Misión y observaciones».",
+        "Escriba la misión (por ejemplo, «Ronda perimetral nocturna»), el lugar y las observaciones, y presione «Guardar».",
+        "Cada cambio queda en el «Historial de cambios» del detalle, con la fecha y el valor anterior.",
+    ],
+}
+
+PANEL_CONSOLIDADO = {
+    "id": "panel-consolidado",
+    "titulo": "Usar el panel y descargar reportes",
+    "resumen": "El panel consolida vuelos, horas y distancia por período, piloto y aeronave.",
+    "pasos": [
+        "Entre a «Panel». Sin filtros, muestra toda la actividad de su empresa.",
+        "Elija un período (Desde/Hasta) y, si quiere, un piloto o una aeronave, y presione «Filtrar».",
+        "«Excel» descarga el listado de esas operaciones, con totales, para entregarlo a un cliente o a la autoridad.",
+        "«Bitácora PDF» genera la bitácora del período lista para imprimir o respaldar.",
+        "Las descargas respetan siempre los mismos filtros que está viendo en pantalla.",
+    ],
+}
+
 PANEL = {
     "id": "panel",
     "titulo": "Leer el panel de inicio",
@@ -92,15 +129,17 @@ PREGUNTAS = [
      "No. Toda consulta se filtra por la empresa del usuario, tanto en la web como en la API."),
     ("¿Qué hago si un registro quedó rechazado?",
      "Lea el motivo en el detalle. Si el archivo está dañado, vuelva a descargarlo desde la app DJI Fly."),
+    ("Soy visualizador, ¿puedo cambiar algo?",
+     "No. El visualizador consulta el panel y las operaciones y descarga reportes, pero no modifica datos."),
     ("Olvidé mi contraseña.",
      "Pida al administrador de su empresa que le asigne una nueva desde «Usuarios»."),
 ]
 
 TEMAS_POR_ROL = {
     Rol.ADMIN_PLATAFORMA: [INGRESO, EMPRESAS, USUARIOS],
-    Rol.ADMIN_EMPRESA: [INGRESO, PANEL, USUARIOS, FLOTA, SINCRONIZACION, REGISTROS],
-    Rol.PILOTO: [INGRESO, PANEL, SINCRONIZACION, REGISTROS],
-    Rol.VISUALIZADOR: [INGRESO, PANEL],
+    Rol.ADMIN_EMPRESA: [INGRESO, PANEL, PANEL_CONSOLIDADO, OPERACIONES, DATOS_OPERACION, USUARIOS, FLOTA, SINCRONIZACION, REGISTROS],
+    Rol.PILOTO: [INGRESO, PANEL, PANEL_CONSOLIDADO, OPERACIONES, SINCRONIZACION, REGISTROS],
+    Rol.VISUALIZADOR: [INGRESO, PANEL, PANEL_CONSOLIDADO, OPERACIONES],
 }
 
 

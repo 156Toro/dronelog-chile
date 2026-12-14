@@ -1,0 +1,9 @@
+<div class="card h-100"><div class="card-body">
+  <h2 class="h6 text-muted">{{ titulo }}</h2>
+  {% for f in filas %}
+  <div class="mb-2">
+    <div class="d-flex justify-content-between small"><span>{{ f.nombre }}</span><span class="text-muted">{{ f.vuelos }} vuelo{{ f.vuelos|pluralize }} · {{ f.tiempo }}</span></div>
+    <div class="progress" style="height:8px" role="img" aria-label="{{ f.nombre }}: {{ f.tiempo }}"><div class="progress-bar" style="width:{{ f.pct }}%;background:var(--dl-navy)"></div></div>
+  </div>
+  {% empty %}<p class="small text-muted mb-0">Sin vuelos para estos filtros.</p>{% endfor %}
+</div></div>

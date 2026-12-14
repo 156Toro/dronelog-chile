@@ -1,4 +1,4 @@
-# Plan de pruebas · DroneLog Chile v0.5.1
+# Plan de pruebas · DroneLog Chile v1.0.0
 
 | Nivel | Qué verifica | Herramienta | Cuándo | Criterio de aprobación |
 |---|---|---|---|---|
@@ -13,6 +13,13 @@
 
 - 66 pruebas automatizadas, todas aprobadas en PostgreSQL 16; cobertura 96 %.
 - Prueba de carga: 2.040 solicitudes en 90 s, 0 errores, p95 22 ms.
+
+## Resultados de los Sprints 2 y 3 (v1.0.0)
+
+- 101 pruebas automatizadas (35 nuevas para HU-12 a HU-20), todas aprobadas en PostgreSQL 16; cobertura 97 %.
+- Prueba de carga con el perfil ampliado (panel filtrado, listado, detalle con mapa, Excel y PDF):
+  2.132 solicitudes en 90 s con 50 usuarios, 0 errores, mediana 22 ms, p95 160 ms (criterio: p95 < 1 s).
+- Pruebas de aceptación con el cliente: guion CP-01 a CP-12 (tesis, Anexo G) sobre la versión desplegada.
 
 ## Ejecución
 

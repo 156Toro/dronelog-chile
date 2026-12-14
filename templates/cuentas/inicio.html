@@ -11,6 +11,8 @@
     <div class="col-md-4"><div class="card"><div class="card-body"><div class="kpi">{{ operaciones }}</div>operaciones creadas automáticamente</div></div></div>
     <div class="col-md-4"><div class="card"><div class="card-body"><div class="kpi">{{ resumen.tiempo_texto }}</div>de vuelo y {{ resumen.distancia_texto }} recorridos con {{ resumen.aeronaves }} aeronave{{ resumen.aeronaves|pluralize }}</div></div></div>
   </div>
+  <div class="mb-4 d-flex gap-2"><a class="btn btn-dl" href="{% url 'panel' %}"><i class="bi bi-bar-chart"></i> Panel de operaciones</a>
+    <a class="btn btn-outline-secondary" href="{% url 'operaciones' %}"><i class="bi bi-list-ul"></i> Operaciones</a></div>
   {% if user.rol.codigo != "visualizador" %}
   <div class="card"><div class="card-body">
     <h2 class="h5">Últimos registros</h2>

@@ -1,7 +1,7 @@
-# Trazabilidad requerimiento → código → prueba · v0.5.0
+# Trazabilidad requerimiento → código → prueba · v1.0.0
 
-Cada historia de usuario del Sprint 1 (Incremento 2) indica dónde se implementa y qué prueba la verifica.
-Las pruebas están en `pruebas/test_unitarias.py` (U) y `pruebas/test_integracion.py` (I).
+Cada historia de usuario indica dónde se implementa y qué prueba la verifica. Las pruebas están en
+`pruebas/test_unitarias.py` (U), `pruebas/test_integracion.py` (I) y `pruebas/test_sprint2_3.py` (S).
 
 | HU | Requerimiento | Implementación | Pruebas |
 |---|---|---|---|
@@ -16,6 +16,15 @@ Las pruebas están en `pruebas/test_unitarias.py` (U) y `pruebas/test_integracio
 | HU-09 | Se descifra el archivo y se crea la operación automáticamente | `herramientas/dji-parser/src/main.rs`; `operaciones/dji.py` · `leer_registro`, `normalizar`; `operaciones/ingesta.py` · `procesar_registro`, `_crear_operacion` | U · `NormalizarTest` (6), `LectorDJITest` (5); I · `EnvioRegistroAPITest.test_envio_crea_la_operacion_automaticamente`; `LectorRealTest` (binario real) |
 | HU-10 | La aeronave y la batería se reconocen por número de serie | `operaciones/ingesta.py` · `_crear_operacion` | I · `EnvioRegistroAPITest.test_envio_crea_la_operacion_automaticamente`, `test_aeronave_no_registrada_y_reenvio`, `test_bateria_no_registrada_genera_advertencia` |
 | HU-11 | Aviso claro si un archivo es inválido o ya fue recibido | `operaciones/ingesta.py` · `calcular_huella`, `recibir_registro`, `RegistroDuplicado`; `operaciones/models.py` · restricción `registro_unico_por_empresa`; `operaciones/views.py` · `RegistroLista`, `RegistroDetalle` | U · `HuellaTest`; I · `EnvioRegistroAPITest.test_mismo_archivo_dos_veces_se_rechaza`, `test_extension_no_permitida`, `test_archivo_que_no_es_dji_queda_rechazado_con_motivo`; `PantallaRegistrosTest` (4) |
+| HU-12 | El administrador ve el listado de operaciones de su empresa | `operaciones/filtros.py` · `operaciones_visibles`; `operaciones/views.py` · `OperacionLista`; `templates/operaciones/operaciones.html` | S · `ListadoOperacionesTest` (5), `FlujoCompletoTest` |
+| HU-13 | Ver el detalle de un vuelo (horario, duración, altura, batería y avisos) | `operaciones/views.py` · `OperacionDetalle`; `templates/operaciones/operacion_detalle.html`; `static/operaciones/detalle.js` (perfil) | S · `DetalleOperacionTest.test_detalle_muestra_datos_y_avisos`, `test_trayectoria_larga_se_reduce`, `test_otra_empresa_no_ve_el_detalle` |
+| HU-14 | Ver el recorrido del vuelo en un mapa | `OperacionDetalle.get_context_data` (trayectoria); `static/operaciones/detalle.js` (Leaflet); `static/vendor/leaflet/` | S · `DetalleOperacionTest.test_entrega_la_trayectoria_para_el_mapa`, `test_vuelo_sin_gps_no_tiene_trayectoria` |
+| HU-15 | Agregar misión y observaciones a una operación | `operaciones/forms.py` · `DatosOperacionForm`; `operaciones/views.py` · `OperacionDatos`; `operaciones/sql.py` · `trg_proteger_operacion` (auditoría) | S · `DatosOperacionTest` (4); `ObjetosBaseDatosTest` (disparador) |
+| HU-16 | Panel con vuelos y horas por período, piloto y aeronave | `operaciones/reportes.py` · `Panel`, `totales`, `agrupar`; `templates/operaciones/panel.html`, `_barras.html` | S · `PanelTest` (4) |
+| HU-17 | Filtrar operaciones por fecha, piloto y aeronave | `operaciones/filtros.py` · `FiltroOperacionesForm`, `filtrar`; `templates/operaciones/_filtro.html` | S · `FiltrosTest` (5) |
+| HU-18 | El visualizador consulta sin modificar | `RolRequeridoMixin` con `CONSULTAN`/`EXPORTAN`; `OperacionDatos.roles`; `templates/base.html` (menú por rol) | S · `VisualizadorTest` (3) |
+| HU-19 | Exportar el listado de operaciones a Excel | `operaciones/reportes.py` · `ExportarExcel` | S · `ExportarExcelTest` (4) |
+| HU-20 | Descargar en PDF la bitácora de un período | `operaciones/reportes.py` · `BitacoraPDF` | S · `BitacoraPDFTest` (3) |
 
 ## Requisitos no funcionales verificados
 
@@ -26,4 +35,6 @@ Las pruebas están en `pruebas/test_unitarias.py` (U) y `pruebas/test_integracio
 | Seguridad: control de acceso por rol | Respuestas 403 para roles sin permiso (`test_admin_de_empresa_no_accede`, `test_visualizador_no_puede_enviar`, `test_visualizador_no_modifica_la_flota`) |
 | Eficiencia: procesa un registro en menos de 5 s | `test_rnf_procesa_un_registro_en_menos_de_5_segundos` |
 | Integridad: un vuelo no se registra dos veces | Huella SHA-256 única por empresa (`test_mismo_archivo_dos_veces_se_rechaza`) |
-| Mantenibilidad: cobertura de pruebas ≥ 80 % | `coverage report` en GitHub Actions: 96 % |
+| Mantenibilidad: cobertura de pruebas ≥ 80 % | `coverage report` en GitHub Actions: 97 % |
+| Eficiencia: p95 < 1 s con 50 usuarios | Locust (`pruebas/carga/locustfile.py`): 2.132 solicitudes, 0 errores, p95 160 ms |
+| Usabilidad: ayuda contextual por rol | `AyudaTest`; temas por pantalla en `ayuda/contenido.py` |

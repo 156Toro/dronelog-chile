@@ -44,7 +44,7 @@ DJI Fly (control) ──► cliente_sync ──HTTPS──► API REST (Django R
 python -m venv .venv && source .venv/bin/activate   # en Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 python manage.py migrate
-python manage.py cargar_demo        # empresa Vigilance SpA con usuarios, flota y un vuelo real
+python manage.py cargar_demo --simulados 12   # Vigilance SpA: usuarios, flota, 2 vuelos reales y 12 simulados con GPS
 python manage.py runserver
 ```
 

@@ -26,6 +26,10 @@
         {% if user.rol.codigo == "admin_plataforma" %}
           <li class="nav-item"><a class="nav-link" href="{% url 'empresas' %}">Empresas</a></li>
         {% endif %}
+        {% if user.rol.codigo == "admin_empresa" or user.rol.codigo == "piloto" or user.rol.codigo == "visualizador" %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'panel' %}">Panel</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'operaciones' %}">Operaciones</a></li>
+        {% endif %}
         {% if user.rol.codigo == "admin_empresa" or user.rol.codigo == "piloto" %}
           <li class="nav-item"><a class="nav-link" href="{% url 'registros' %}">Registros DJI</a></li>
         {% endif %}

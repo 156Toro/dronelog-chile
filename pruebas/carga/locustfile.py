@@ -7,7 +7,8 @@ Uso (con la aplicación y los datos de demostración levantados):
            --headless -u 50 -r 5 -t 2m --csv resultados
 
 Perfiles:
-- JefaturaWeb: el administrador de empresa revisa el panel, los registros, el detalle y la ayuda.
+- JefaturaWeb: el administrador de empresa revisa el inicio, el panel consolidado, las operaciones con filtros,
+  el detalle con mapa, los registros, las descargas Excel/PDF y la ayuda.
 - ClienteSync: el cliente de sincronización consulta la API con su token.
 Criterio de aceptación: percentil 95 < 1 s y 0 % de errores con 50 usuarios concurrentes.
 """
@@ -31,6 +32,8 @@ class JefaturaWeb(HttpUser):
                          headers={"Referer": self.host + "/ingresar/"}, name="/ingresar/ [POST]")
         detalle = re.search(r'href="(/registros/\d+/)"', self.client.get("/registros/").text)
         self.detalle = detalle.group(1) if detalle else None
+        op = re.search(r'href="(/operaciones/\d+/)"', self.client.get("/operaciones/").text)
+        self.operacion = op.group(1) if op else None
 
     @task(4)
     def panel(self):
@@ -44,6 +47,24 @@ class JefaturaWeb(HttpUser):
     def detalle(self):
         if self.detalle:
             self.client.get(self.detalle, name="/registros/[id]/")
+
+    @task(3)
+    def panel_consolidado(self):
+        self.client.get("/panel/?desde=2026-11-01&hasta=2026-12-31", name="/panel/ (filtrado)")
+
+    @task(3)
+    def operaciones(self):
+        self.client.get("/operaciones/")
+
+    @task(2)
+    def detalle_operacion(self):
+        if self.operacion:
+            self.client.get(self.operacion, name="/operaciones/[id]/ (mapa)")
+
+    @task(1)
+    def exportar(self):
+        self.client.get("/operaciones/excel/", name="/operaciones/excel/")
+        self.client.get("/operaciones/bitacora.pdf", name="/operaciones/bitacora.pdf")
 
     @task(1)
     def ayuda(self):

@@ -1,4 +1,4 @@
-# Manual de monitorización · DroneLog Chile v0.5.1
+# Manual de monitorización · DroneLog Chile v1.0.0
 
 ## 1. Qué se vigila
 
@@ -16,8 +16,8 @@
 
 ```bash
 curl -s https://dronelog-chile.onrender.com/salud/
-# {"estado": "ok", "version": "0.5.1", "base_datos": "ok"}     → HTTP 200
-# {"estado": "degradado", "version": "0.5.1", "base_datos": "sin conexión"} → HTTP 503
+# {"estado": "ok", "version": "1.0.0", "base_datos": "ok"}     → HTTP 200
+# {"estado": "degradado", "version": "1.0.0", "base_datos": "sin conexión"} → HTTP 503
 ```
 
 Render usa este mismo endpoint (`healthCheckPath` en `render.yaml`): si responde distinto de 200, no

@@ -22,6 +22,11 @@ VUELOS = [("vuelo_mavic3.json", "DJIFlightRecord_2026-10-24_[00-13-20].txt"),
 class Command(BaseCommand):
     help = "Crea datos de demostración (idempotente)."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--simulados", type=int, default=0, metavar="N",
+                            help="Agrega N vuelos simulados al aire libre (con GPS) para mostrar el mapa y el panel. "
+                                 "Quedan marcados como simulados en sus observaciones.")
+
     @transaction.atomic
     def handle(self, *args, **opciones):
         clave = os.environ.get("DRONELOG_DEMO_PASSWORD", "DroneLog2026!")
@@ -61,4 +66,8 @@ class Command(BaseCommand):
                                      tamano_bytes=(DATOS / fuente).stat().st_size, huella_sha256=huella)
             registro.archivo.save(f"demo{i}.txt", ContentFile(b"registro de demostracion"), save=True)
             procesar_registro(registro, lector=lambda ruta, d=datos: d)
+        if opciones["simulados"]:
+            from operaciones.simulacion import crear_vuelos_simulados
+            n = crear_vuelos_simulados(vig, piloto_u, nave, opciones["simulados"])
+            self.stdout.write(f"Vuelos simulados agregados: {n}")
         self.stdout.write(self.style.SUCCESS(f"Datos de demostración listos. Contraseña de los usuarios: {clave}"))

@@ -1,4 +1,4 @@
-# Instalación y ambientes · DroneLog Chile v0.5.1
+# Instalación y ambientes · DroneLog Chile v1.0.0
 
 DroneLog Chile se ejecuta en tres ambientes separados. Cada uno tiene su propio archivo de configuración
 en `dronelog/settings/` y su propia base de datos.
@@ -28,7 +28,7 @@ source .venv/bin/activate                 # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 cargo build --release --manifest-path herramientas/dji-parser/Cargo.toml
 python manage.py migrate
-python manage.py cargar_demo
+python manage.py cargar_demo --simulados 12   # opcional: agrega 12 vuelos simulados con GPS para el mapa y el panel
 python manage.py runserver
 ```
 
@@ -60,7 +60,7 @@ coverage report
    - `DJI_API_KEY`: tu App Key de DJI Open API.
    - `DRONELOG_DEMO_PASSWORD`: contraseña de los usuarios de demostración.
 4. Pulsa **Apply**. El primer despliegue tarda unos 5 a 8 minutos porque compila el lector DJI.
-5. Verifica `https://dronelog-chile.onrender.com/salud/`; debe responder `{"estado": "ok", "version": "0.5.1", "base_datos": "ok"}`.
+5. Verifica `https://dronelog-chile.onrender.com/salud/`; debe responder `{"estado": "ok", "version": "1.0.0", "base_datos": "ok"}`.
 
 Al iniciar, el contenedor aplica las migraciones y carga los datos de demostración (idempotente).
 Si el nombre `dronelog-chile` ya está ocupado, Render asigna uno parecido (por ejemplo `dronelog-chile-xxxx.onrender.com`); la aplicación lo acepta sola mediante la variable `RENDER_EXTERNAL_HOSTNAME`. Para usar un dominio propio, agrégalo en Settings → Custom Domains y en `DJANGO_ALLOWED_HOSTS`.

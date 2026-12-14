@@ -10,7 +10,7 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "solo-para-desarrollo-no-usar-e
 DEBUG = False
 ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h]
 
-VERSION = "0.5.1"
+VERSION = "1.0.0"
 
 INSTALLED_APPS = [
     "django.contrib.admin",

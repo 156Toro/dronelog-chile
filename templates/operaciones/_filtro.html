@@ -1,0 +1,11 @@
+<form method="get" class="row g-2 align-items-end mb-3">
+  <div class="col-6 col-md-2"><label class="form-label small mb-0" for="id_desde">Desde</label>{{ filtro.desde }}</div>
+  <div class="col-6 col-md-2"><label class="form-label small mb-0" for="id_hasta">Hasta</label>{{ filtro.hasta }}</div>
+  <div class="col-6 col-md-3"><label class="form-label small mb-0" for="id_piloto">Piloto</label>{{ filtro.piloto }}</div>
+  <div class="col-6 col-md-3"><label class="form-label small mb-0" for="id_aeronave">Aeronave</label>{{ filtro.aeronave }}</div>
+  <div class="col-12 col-md-2 d-flex gap-1">
+    <button class="btn btn-sm btn-dl flex-fill"><i class="bi bi-funnel"></i> Filtrar</button>
+    <a class="btn btn-sm btn-outline-secondary" href="?" title="Quitar filtros"><i class="bi bi-x-lg"></i></a>
+  </div>
+  {% if filtro.non_field_errors %}<div class="col-12 text-danger small">{{ filtro.non_field_errors|join:" " }}</div>{% endif %}
+</form>
