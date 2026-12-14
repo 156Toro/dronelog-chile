@@ -331,3 +331,24 @@ class DatosDemostracionTest(TestCase):
         self.assertIn("simulado", op.observaciones)
         self.assertGreater(op.puntos.count(), 100)
         self.assertGreater(op.distancia_m, 0)
+
+
+class CoherenciaTotalesTest(ConOperaciones):
+    """OE4: los totales del panel y de los reportes coinciden con los que calcula la base de datos."""
+
+    def test_panel_excel_y_funcion_de_la_base_coinciden(self):
+        from io import BytesIO
+
+        from openpyxl import load_workbook
+
+        from operaciones.consultas import resumen_empresa
+        base = resumen_empresa(self.e.a)  # en PostgreSQL usa fn_resumen_empresa
+        self.client.force_login(self.e.admin_a)
+        panel = self.client.get(reverse("panel")).context["total"]
+        hoja = load_workbook(BytesIO(self.client.get(reverse("operaciones_excel")).content)).active
+        fila = [c.value for c in hoja[hoja.max_row]]
+        self.assertEqual(panel["vuelos"], base["vuelos"])
+        self.assertEqual(fila[2], f"{base['vuelos']} vuelos")
+        self.assertAlmostEqual(panel["horas"], float(base["horas"]), places=2)
+        self.assertAlmostEqual(fila[5] / 60, float(base["horas"]), places=2)
+        self.assertAlmostEqual(fila[6] / 1000, float(base["km"]), places=2)

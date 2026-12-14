@@ -27,7 +27,7 @@ Con esta versión el producto mínimo viable cubre las 20 historias del Product 
 - Ayuda integrada: tres temas nuevos (operaciones, misión y observaciones, panel y reportes) y una pregunta frecuente sobre el visualizador.
 - `cargar_demo --simulados N`: agrega vuelos simulados con GPS, marcados como simulados, para demostrar el mapa y el panel.
 - Prueba de carga ampliada a las pantallas nuevas.
-- **Calidad:** 101 pruebas aprobadas en PostgreSQL 16, cobertura 97 %; carga de 50 usuarios con 0 errores y p95 de 160 ms.
+- **Calidad:** 102 pruebas aprobadas en PostgreSQL 16, cobertura 97 %; carga de 50 usuarios con 0 errores y p95 de 160 ms.
 
 ### Línea base v1.0.0
 
@@ -37,7 +37,7 @@ Con esta versión el producto mínimo viable cubre las 20 historias del Product 
 | Lector de registros DJI | 0.1.0 | `herramientas/dji-parser/` |
 | Cliente de sincronización | 0.5.0 | `cliente_sync/sync.py` |
 | Modelo de datos (migraciones) | cuentas 0001–0002, flota 0001, operaciones 0001–0002 | `*/migrations/` |
-| Pruebas | 101 casos | `pruebas/` |
+| Pruebas | 102 casos | `pruebas/` |
 | Dependencias | Django 5.2, DRF 3.18, openpyxl 3.1, reportlab 4.4, Leaflet 1.9.4 | `requirements.txt`, `static/vendor/` |
 | Documentación técnica | v1.0.0 | `README.md`, `docs/` |
 
